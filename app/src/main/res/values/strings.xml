@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Examples</string>
+    <string name="add_trip">Add Trip</string>
+    <string name="trip_search">Trip Search</string>
+</resources>

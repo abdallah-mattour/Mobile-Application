@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <!-- Trip Image (Click to Select Photo) -->
+    <ImageView
+        android:id="@+id/trip_Image"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:layout_marginBottom="8dp"
+        android:background="@android:color/darker_gray"
+        android:scaleType="centerCrop"
+        android:contentDescription="Trip image"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+    <LinearLayout
+        android:id="@+id/addPhotoOverlay"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="#44000000"
+        app:layout_constraintTop_toTopOf="@id/trip_Image"
+        app:layout_constraintBottom_toBottomOf="@id/trip_Image"
+        app:layout_constraintStart_toStartOf="@id/trip_Image"
+        app:layout_constraintEnd_toEndOf="@id/trip_Image">
+
+        <ImageView
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_camera"
+           />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Tap to select photo"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Scrollable Form -->
+    <ScrollView
+        android:id="@+id/formScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/trip_Image"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/btn_add_trip">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Trip Name -->
+            <TextView
+                android:text="Trip Name"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="4dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/trip_name"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter Name"
+
+                android:padding="10dp" />
+
+            <!-- Destination -->
+            <TextView
+                android:text="Destination"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/trip_destination"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter Destination"
+
+                android:padding="10dp" />
+
+            <!-- Category -->
+            <TextView
+                android:text="Category"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <Spinner
+                android:id="@+id/category_spinner"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                 />
+
+            <!-- Cost -->
+            <TextView
+                android:text="Cost"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/trip_cost"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter Cost"
+                android:inputType="date"
+                android:padding="10dp" />
+
+            <!-- Reservation -->
+            <TextView
+                android:text="Reservation Required?"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <CheckBox
+                android:id="@+id/requires_reservation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Reservation Required" />
+
+            <!-- Date -->
+            <TextView
+                android:text="Date"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/trip_date"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Select Date"
+                android:focusable="false"
+                android:clickable="true"
+                android:drawableEnd="@android:drawable/ic_menu_today"
+
+                android:padding="10dp" />
+
+            <!-- Description -->
+            <TextView
+                android:text="Description"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:layout_marginTop="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <EditText
+                android:id="@+id/trip_description"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="top"
+                android:hint="Enter Description"
+                android:padding="10dp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Add Trip Button -->
+    <Button
+        android:id="@+id/btn_add_trip"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp"
+        android:text="Add Trip"
+        android:textAllCaps="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.constraintlayout.widget.Guideline android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
