@@ -9,7 +9,7 @@
     android:padding="12dp"
     tools:context=".controller.SearchTripItem">
 
-    <!-- Row: Filter label + spinner -->
+
     <LinearLayout
         android:id="@+id/filterRow"
         android:layout_width="0dp"
@@ -42,9 +42,6 @@
             tools:ignore="TouchTargetSizeCheck" />
     </LinearLayout>
 
-    <!-- Search field UNDER the filter label -->
-
-    <!-- Results list -->
 
     <EditText
         android:id="@+id/search_view"

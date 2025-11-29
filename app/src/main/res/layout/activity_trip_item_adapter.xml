@@ -8,7 +8,7 @@
     android:focusableInTouchMode="true"
     android:padding="12dp">
 
-    <!-- Trip image -->
+
     <ImageView
         android:id="@+id/trip_Image"
         android:layout_width="0dp"
@@ -19,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:srcCompat="@tools:sample/avatars" />
 
-    <!-- Trip name row -->
+
     <TextView
         android:id="@+id/trip_name_label"
         android:layout_width="wrap_content"
@@ -45,7 +45,7 @@
         app:layout_constraintStart_toEndOf="@id/trip_name_label"
         app:layout_constraintTop_toTopOf="@id/trip_name_label" />
 
-    <!-- Destination row -->
+
     <TextView
         android:id="@+id/trip_destination_label"
         android:layout_width="wrap_content"
@@ -71,7 +71,7 @@
         app:layout_constraintStart_toEndOf="@id/trip_destination_label"
         app:layout_constraintTop_toTopOf="@id/trip_destination_label" />
 
-    <!-- Category row -->
+
     <TextView
         android:id="@+id/category_label"
         android:layout_width="wrap_content"
@@ -97,7 +97,7 @@
         app:layout_constraintStart_toEndOf="@id/category_label"
         app:layout_constraintTop_toTopOf="@id/category_label" />
 
-    <!-- Cost row -->
+
     <TextView
         android:id="@+id/cost_label"
         android:layout_width="wrap_content"

@@ -2,12 +2,11 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="12dp">
 
-    <!-- Trip Image (Click to Select Photo) -->
+
     <ImageView
         android:id="@+id/trip_Image"
         android:layout_width="0dp"
@@ -50,7 +49,7 @@
             android:textSize="14sp" />
     </LinearLayout>
 
-    <!-- Scrollable Form -->
+
     <ScrollView
         android:id="@+id/formScroll"
         android:layout_width="0dp"
@@ -67,7 +66,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Trip Name -->
+
             <TextView
                 android:text="Trip Name"
                 android:textStyle="bold"
@@ -84,7 +83,7 @@
 
                 android:padding="10dp" />
 
-            <!-- Destination -->
+
             <TextView
                 android:text="Destination"
                 android:textStyle="bold"
@@ -101,7 +100,7 @@
 
                 android:padding="10dp" />
 
-            <!-- Category -->
+
             <TextView
                 android:text="Category"
                 android:textStyle="bold"
@@ -116,7 +115,7 @@
                 android:layout_height="48dp"
                  />
 
-            <!-- Cost -->
+
             <TextView
                 android:text="Cost"
                 android:textStyle="bold"
@@ -133,7 +132,7 @@
                 android:inputType="date"
                 android:padding="10dp" />
 
-            <!-- Reservation -->
+
             <TextView
                 android:text="Reservation Required?"
                 android:textStyle="bold"
@@ -149,7 +148,7 @@
                 android:minHeight="48dp"
                 android:text="Reservation Required" />
 
-            <!-- Date -->
+
             <TextView
                 android:text="Date"
                 android:textStyle="bold"
@@ -169,7 +168,7 @@
 
                 android:padding="10dp" />
 
-            <!-- Description -->
+
             <TextView
                 android:text="Description"
                 android:textStyle="bold"
@@ -189,7 +188,7 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Add Trip Button -->
+
     <Button
         android:id="@+id/btn_add_trip"
         android:layout_width="0dp"

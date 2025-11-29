@@ -40,7 +40,12 @@ public class TripItemDetails extends AppCompatActivity {
     private Button edit;
     private Button done;
     private Button delete;
-    TripItem selectedTrip = null;
+
+    private TripItem selectedTrip = null;
+    private boolean isEditing = false;
+
+    private static final String[] CATEGORIES =
+            {"Transport", "Stay", "Food", "Activity", "Shopping", "Tour"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,131 +54,146 @@ public class TripItemDetails extends AppCompatActivity {
         setContentView(R.layout.activity_trip_item_details);
 
         initViews();
+        initCategorySpinner();
 
         int tripId = getIntent().getIntExtra("trip_id", -1);
+        selectedTrip = findTripById(tripId);
 
-
-        for (TripItem t : tripItems) {
-            if (t.getTripId() == tripId) {
-                selectedTrip = t;
-                break;
-            }
-        }
-        if (selectedTrip != null) {
-            bindTrip(selectedTrip);
-        } else {
+        if (selectedTrip == null) {
             finish();
+            return;
         }
-        date.setOnClickListener(v -> {
-            final Calendar calendar = Calendar.getInstance();
-            int year = calendar.get(Calendar.YEAR);
-            int month = calendar.get(Calendar.MONTH);
-            int day = calendar.get(Calendar.DAY_OF_MONTH);
-
-            DatePickerDialog dialog = new DatePickerDialog(
-                    TripItemDetails.this,
-                    (view, selectedYear, selectedMonth, selectedDay) -> {
 
 
-                        String formatted = selectedYear + "-" +
-                                String.format("%02d", (selectedMonth + 1)) + "-" +
-                                String.format("%02d", selectedDay);
+        bindTripFromModel(selectedTrip);
 
-                        date.setText(formatted);
-                    },
-                    year, month, day
-            );
 
-            dialog.show();
-        });
+        if (savedInstanceState != null) {
+            restoreFromState(savedInstanceState);
+        } else {
+            isEditing = false;
+        }
+
+        applyEditingState(isEditing);
+        setupListeners();
+    }
+
+    private void setupListeners() {
+        date.setOnClickListener(v -> showDatePicker());
+
         edit.setOnClickListener(v -> {
-            tripName.setEnabled(true);
-            tripDestination.setEnabled(true);
-            cost.setEnabled(true);
-            category.setEnabled(true);
-            date.setEnabled(true);
-            requiresReservation.setEnabled(true);
-            tripDescription.setEnabled(true);
-            done.setClickable(true);
-            edit.setClickable(false);
-            delete.setClickable(false);
+            isEditing = true;
+            applyEditingState(true);
         });
+
         done.setOnClickListener(v -> {
-            if(tripName.getText().toString().isEmpty()|| tripDestination.getText().toString().isEmpty() ||
-                    cost.getText().toString().isEmpty() || tripDescription.getText().toString().isEmpty()) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            if (!validateInput()) {
                 return;
             }
-            if(Integer.parseInt(cost.getText().toString()) < 0) {
-                Toast.makeText(this, "Please enter a valid trip cost", Toast.LENGTH_SHORT).show();
-                return;
-            }
+
 
             selectedTrip.setTripName(tripName.getText().toString());
-            selectedTrip.setTripDescription(tripDestination.getText().toString());
+            selectedTrip.setTripDestination(tripDestination.getText().toString());
+            selectedTrip.setTripDescription(tripDescription.getText().toString());
             selectedTrip.setCost(Double.parseDouble(cost.getText().toString()));
             selectedTrip.setCategory(Category.valueOf(category.getSelectedItem().toString()));
             selectedTrip.setDate(LocalDate.parse(date.getText().toString()));
             selectedTrip.setRequiresReservation(requiresReservation.isChecked());
 
-            tripName.setEnabled(false);
-            tripDestination.setEnabled(false);
-            cost.setEnabled(false);
-            category.setEnabled(false);
-            date.setEnabled(false);
-            requiresReservation.setEnabled(false);
-            tripDescription.setEnabled(false);
-            done.setClickable(false);
-            edit.setClickable(true);
-            delete.setClickable(true);
+            isEditing = false;
+            applyEditingState(false);
+
 
             Intent result = new Intent();
             result.putExtra("deleted_id", selectedTrip.getTripId());
             setResult(RESULT_OK, result);
             finish();
         });
+
         delete.setOnClickListener(v -> {
             tripItems.remove(selectedTrip);
             Intent result = new Intent();
             setResult(RESULT_OK, result);
             finish();
         });
-
     }
-    private void bindTrip(TripItem trip) {
+
+    private void showDatePicker() {
+        final Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog dialog = new DatePickerDialog(
+                TripItemDetails.this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    String formatted = selectedYear + "-" +
+                            String.format("%02d", (selectedMonth + 1)) + "-" +
+                            String.format("%02d", selectedDay);
+                    date.setText(formatted);
+                },
+                year, month, day
+        );
+
+        dialog.show();
+    }
+
+    private boolean validateInput() {
+        String nameText = tripName.getText().toString().trim();
+        String destinationText = tripDestination.getText().toString().trim();
+        String costText = cost.getText().toString().trim();
+        String descriptionText = tripDescription.getText().toString().trim();
+
+        if (nameText.isEmpty() || destinationText.isEmpty() ||
+                costText.isEmpty() || descriptionText.isEmpty()) {
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        try {
+            double parsedCost = Double.parseDouble(costText);
+            if (parsedCost < 0) {
+                Toast.makeText(this, "Please enter a valid trip cost", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "Please enter a valid trip cost", Toast.LENGTH_SHORT).show();
+            return false;
+        }
+
+        return true;
+    }
+
+    private TripItem findTripById(int tripId) {
+        if (tripId == -1) return null;
+        for (TripItem t : tripItems) {
+            if (t.getTripId() == tripId) {
+                return t;
+            }
+        }
+        return null;
+    }
+
+    private void bindTripFromModel(TripItem trip) {
         Glide.with(this)
                 .load(Uri.parse(trip.getTripImage()))
                 .into(tripImage);
 
-
-
         tripName.setText(trip.getTripName());
-        tripName.setEnabled(false);
-
         tripDestination.setText(trip.getTripDestination());
-        tripDestination.setEnabled(false);
-
         cost.setText(String.format(Locale.getDefault(), "%.2f", trip.getCost()));
-        cost.setEnabled(false);
-
-        String[] filter = { "Transport", "Stay", "Food", "Activity", "Shopping","Tour"};
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, filter);
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        category.setAdapter(spinnerAdapter);
-        category.setSelection(spinnerAdapter.getPosition(trip.getCategory().toString()));
-        category.setEnabled(false);
-
         date.setText(trip.getDate().toString());
-        date.setEnabled(false);
-
         requiresReservation.setChecked(trip.getRequiresReservation());
-        requiresReservation.setEnabled(false);
-
-
         tripDescription.setText(trip.getTripDescription());
-        tripDescription.setEnabled(false);
 
-        done.setClickable(false);
+        if (trip.getCategory() != null && category.getAdapter() != null) {
+            @SuppressWarnings("unchecked")
+            ArrayAdapter<String> adapter = (ArrayAdapter<String>) category.getAdapter();
+            int position = adapter.getPosition(trip.getCategory().toString());
+            if (position >= 0) {
+                category.setSelection(position);
+            }
+        }
     }
 
     private void initViews() {
@@ -190,4 +210,65 @@ public class TripItemDetails extends AppCompatActivity {
         delete = findViewById(R.id.trip_delete);
     }
 
+    private void initCategorySpinner() {
+        ArrayAdapter<String> spinnerAdapter =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, CATEGORIES);
+        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        category.setAdapter(spinnerAdapter);
+    }
+
+    private void applyEditingState(boolean editing) {
+        tripName.setEnabled(editing);
+        tripDestination.setEnabled(editing);
+        cost.setEnabled(editing);
+        category.setEnabled(editing);
+        date.setEnabled(editing);
+        requiresReservation.setEnabled(editing);
+        tripDescription.setEnabled(editing);
+
+        done.setEnabled(editing);
+        delete.setEnabled(!editing);
+        edit.setEnabled(!editing);
+    }
+
+    private void restoreFromState(Bundle savedInstanceState) {
+        isEditing = savedInstanceState.getBoolean("is_editing", false);
+
+        tripName.setText(savedInstanceState.getString("name", tripName.getText().toString()));
+        tripDestination.setText(savedInstanceState.getString("destination", tripDestination.getText().toString()));
+        cost.setText(savedInstanceState.getString("cost", cost.getText().toString()));
+
+        String savedCategory = savedInstanceState.getString("category", null);
+        if (savedCategory != null && category.getAdapter() != null) {
+            @SuppressWarnings("unchecked")
+            ArrayAdapter<String> adapter = (ArrayAdapter<String>) category.getAdapter();
+            int position = adapter.getPosition(savedCategory);
+            if (position >= 0) {
+                category.setSelection(position);
+            }
+        }
+
+        date.setText(savedInstanceState.getString("date", date.getText().toString()));
+        requiresReservation.setChecked(savedInstanceState.getBoolean(
+                "requires_reservation", requiresReservation.isChecked()));
+        tripDescription.setText(savedInstanceState.getString(
+                "description", tripDescription.getText().toString()));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+
+        outState.putBoolean("is_editing", isEditing);
+        outState.putString("name", tripName.getText().toString());
+        outState.putString("destination", tripDestination.getText().toString());
+        outState.putString("cost", cost.getText().toString());
+        outState.putString(
+                "category",
+                category.getSelectedItem() != null ? category.getSelectedItem().toString() : null
+        );
+        outState.putString("date", date.getText().toString());
+        outState.putBoolean("requires_reservation", requiresReservation.isChecked());
+        outState.putString("description", tripDescription.getText().toString());
+    }
 }

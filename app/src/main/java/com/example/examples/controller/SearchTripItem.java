@@ -10,7 +10,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.SearchView;
+
 import android.widget.Spinner;
 
 import androidx.activity.EdgeToEdge;
@@ -48,7 +48,7 @@ public class SearchTripItem extends AppCompatActivity {
         });
 
         initViews();
-        setupRecyclerView();   // make sure adapter is ready before spinner uses it
+        setupRecyclerView();
         setupSpinner();
         setupSearch();
 
@@ -123,10 +123,6 @@ public class SearchTripItem extends AppCompatActivity {
         }
 
         String query = rawQuery.toLowerCase().trim();
-//        if (query.isEmpty()) {
-//            adapter.updateList(tripItems);
-//            return;
-//        }
 
         String selected = "";
         if (spinner.getSelectedItem() != null) {
@@ -147,7 +143,6 @@ public class SearchTripItem extends AppCompatActivity {
                     break;
 
                 case "Trip Destination":
-                    // Assuming TripItem.getTripDescription() is the correct field to search
                     if (t.getTripDescription() != null &&
                             t.getTripDescription().toLowerCase().contains(query)) {
                         filtered.add(t);

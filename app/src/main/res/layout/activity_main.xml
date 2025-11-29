@@ -9,7 +9,7 @@
     android:padding="12dp"
     tools:context=".MainActivity">
 
-    <!-- TOP BAR CARD -->
+
     <androidx.cardview.widget.CardView
         android:id="@+id/topBarCard"
         android:layout_width="0dp"
@@ -34,7 +34,7 @@
             android:paddingHorizontal="14dp"
             android:paddingVertical="12dp">
 
-            <!-- Search Button -->
+
             <Button
                 android:id="@+id/trip_search_button"
                 android:layout_width="0dp"
@@ -48,7 +48,7 @@
 
                 android:textSize="15sp" />
 
-            <!-- Add Trip Button -->
+
             <Button
                 android:id="@+id/trip_add_button"
                 android:layout_width="0dp"
@@ -63,7 +63,7 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- RECYCLER VIEW -->
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/trip_item_view"
         android:layout_width="0dp"
